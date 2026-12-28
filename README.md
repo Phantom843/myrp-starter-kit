@@ -13,7 +13,9 @@ A roleplay game mode for San Andreas Multiplayer (SA-MP 0.3.7) and a website whe
 | Website | React 19, TypeScript, Node.js, Express 5 | [`website/`](website) |
 | Database | MySQL / MariaDB | [`database.sql`](database.sql) |
 
-## Try the website in a minute
+**[Open the live demo of the website](https://phantom843.github.io/myrp-starter-kit/)** and press "Look around with demo data".
+
+## Run the website on your computer
 No game and no database needed, only Node.js 22.18 or newer:
 ```
 cd website

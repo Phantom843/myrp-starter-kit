@@ -2,6 +2,8 @@
 
 [Русская версия](README.ru.md)
 
+**[Live demo](https://phantom843.github.io/myrp-starter-kit/)**: made-up players, and the data stays in your browser tab.
+
 The website of the MyRP game server. Players log in with the name and password they use in the game and see their character.
 
 ![Character](docs/en/profile.jpg)
@@ -50,6 +52,7 @@ Money and items are shown as the game server last saved them. Ban reasons and lo
 | `npm run dev` | pages with instant updates; the API must run in another terminal |
 | `npm test` | tests |
 | `npm run build` | type check and build into `dist` |
+| `npm run build:pages` | the live demo for GitHub Pages: only files, `src/demoServer.ts` answers instead of the server |
 
 The database tests run only when `TEST_DB_PORT` names a MariaDB for tests. They create and drop the database `myrp_test` and the user `myrp_web`, so never point them at a real server.
 

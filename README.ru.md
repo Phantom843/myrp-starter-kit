@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+**[Посмотреть сайт онлайн](https://phantom843.github.io/myrp-starter-kit/)** (кнопка «Посмотреть с демо-данными»)
+
 Стартовый RP-мод для SA-MP 0.3.7 на Pawn и MySQL R41-4. Весь интерфейс сделан на HTML, CSS и JavaScript и рисуется прямо в игре через CEF ([omp-cef](https://github.com/aurora-mp/omp-cef)). Игрок без CEF тоже может зайти: для него те же окна рисуются на TextDraw.
 
 ![Экран входа](screenshots/login.jpg)

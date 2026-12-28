@@ -4,9 +4,10 @@ import { config } from "./config.ts";
 import { DEMO_PASSWORD, DemoStore } from "./demoStore.ts";
 import { cached, queryGame } from "./gameServer.ts";
 import { MySqlStore } from "./mysqlStore.ts";
+import { hashPassword } from "./password.ts";
 
 const app = createApp({
-  store: config.demo ? new DemoStore() : new MySqlStore(config.db),
+  store: config.demo ? new DemoStore(hashPassword) : new MySqlStore(config.db),
   demo: config.demo,
   game: config.demo
     ? async () => ({ players: 5, maxPlayers: 50 })

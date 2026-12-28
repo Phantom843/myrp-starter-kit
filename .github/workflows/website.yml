@@ -3,6 +3,7 @@ on:
   push:
     paths: ["website/**", "database.sql", ".github/workflows/website.yml"]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -29,3 +30,37 @@ jobs:
       - run: npm test
         env:
           TEST_DB_PORT: 33999
+
+  # The live demo: https://phantom843.github.io/myrp-starter-kit/
+  demo:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+      - run: npm run build:pages
+      # GitHub Pages shows 404.html for addresses such as /couriers, and the page opens the right section.
+      - run: cp dist-pages/index.html dist-pages/404.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: website/dist-pages
+      - id: deploy
+        uses: actions/deploy-pages@v5

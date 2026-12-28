@@ -12,6 +12,7 @@
     "dev:api": "node --watch server/index.ts",
     "dev:demo": "node --watch server/index.ts --demo",
     "build": "tsc && vite build",
+    "build:pages": "tsc && vite build --mode pages",
     "start": "node server/index.ts",
     "demo": "vite build && node server/index.ts --demo",
     "test": "vitest run"

@@ -1,5 +1,8 @@
 import type { Courier, ErrorCode, LogPage, Player, Status } from "../shared/api.ts";
 
+// The online demo has no server. In a usual build this is false and the demo code is left out.
+const inBrowser = import.meta.env.MODE === "pages";
+
 export class ApiError extends Error {
   readonly code: ErrorCode | "offline";
   constructor(code: ErrorCode | "offline") {
@@ -8,11 +11,11 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, options: { body?: object; signal?: AbortSignal } = {}): Promise<T> {
+async function request<T>(path: string, options: { body?: Record<string, string>; signal?: AbortSignal } = {}): Promise<T> {
   const { body, signal } = options;
   let response: Response;
   try {
-    response = await fetch("/api" + path, body
+    response = inBrowser ? await (await import("./demoServer.ts")).demoServer(path, body) : await fetch("/api" + path, body
       ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal }
       : { signal });
   } catch (error) {

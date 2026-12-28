@@ -52,7 +52,7 @@ export function Login() {
         </form>
         <p className="dim">{t.login.noAccount}</p>
       </div>
-      <div className="login-art" aria-hidden="true"><img src="/img/skin.png" alt="" width="834" height="942" /></div>
+      <div className="login-art" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}img/skin.png`} alt="" width="834" height="942" /></div>
     </main>
   );
 }

@@ -1,9 +1,10 @@
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { DEMO_PASSWORD, DemoStore } from "../server/demoStore.ts";
+import { hashPassword } from "../server/password.ts";
 import { startApp } from "./helpers.ts";
 
 let app: Awaited<ReturnType<typeof startApp>>;
-beforeEach(async () => { app = await startApp(new DemoStore()); });
+beforeEach(async () => { app = await startApp(new DemoStore(hashPassword)); });
 afterEach(() => app.close());
 
 test("nothing personal without a login", async () => {

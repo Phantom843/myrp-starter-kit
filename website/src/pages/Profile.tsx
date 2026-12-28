@@ -81,7 +81,7 @@ function Inventory({ items }: { items: Player["items"] }) {
           const amount = items[i] ?? 0;
           return (
             <li key={i} className={amount ? "item" : "item none"}>
-              <div className="item-pic"><img src={`/img/${ITEM_IMAGES[i]}.png`} alt="" loading="lazy" /></div>
+              <div className="item-pic"><img src={`${import.meta.env.BASE_URL}img/${ITEM_IMAGES[i]}.png`} alt="" loading="lazy" /></div>
               <h3>{name}</h3>
               <p>{about}</p>
               <b>{amount ? t.profile.pieces(amount) : t.profile.none}</b>
@@ -100,7 +100,7 @@ function CourierCard({ courier }: { courier: Player["courier"] }) {
     <section>
       <h2>{t.profile.job}</h2>
       <div className="courier">
-        <img src={`/img/parcel${rank < 3 ? 1 : rank < 5 ? 2 : 3}.png`} alt="" width="220" height="220" />
+        <img src={`${import.meta.env.BASE_URL}img/parcel${rank < 3 ? 1 : rank < 5 ? 2 : 3}.png`} alt="" width="220" height="220" />
         <div>
           <p className="rank">{t.profile.jobRank(rank)}</p>
           <div className="parcels" role="img" aria-label={isMax ? t.profile.topRank : t.profile.progress(progress, step)}>
