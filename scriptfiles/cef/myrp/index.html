@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyRP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="login" id="login" hidden>
+  <form class="login-box" id="login-form" autocomplete="off">
+    <div class="brand">MyRP</div>
+    <p class="login-hello" id="login-hello"></p>
+    <h1 id="login-name"></h1>
+    <label class="field">
+      <span data-t="password"></span>
+      <span class="field-row">
+        <input id="password" type="password" maxlength="64" spellcheck="false">
+        <button type="button" class="eye" id="eye" tabindex="-1"></button>
+      </span>
+    </label>
+    <label class="field" id="repeat-field">
+      <span data-t="repeat"></span>
+      <span class="field-row"><input id="repeat" type="password" maxlength="64" spellcheck="false"></span>
+    </label>
+    <p class="form-error" id="login-error" role="alert"></p>
+    <button class="btn btn-main btn-big" id="login-submit"></button>
+    <button type="button" class="btn btn-quiet btn-big" id="quit" data-t="quit"></button>
+  </form>
+  <img class="login-art" src="img/skin.png" alt="">
+</section>
+
+<section class="stage" id="stage" hidden>
+  <div class="panel" id="panel">
+    <header>
+      <h2 id="title"></h2>
+      <span class="note" id="note"></span>
+      <button class="close" id="close"><kbd>Esc</kbd><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div id="body"></div>
+  </div>
+</section>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="order" id="order" hidden>
+  <svg viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>
+  <b id="order-place"></b><span id="order-pay"></span><span id="order-time"></span>
+</div>
+
+<div class="hud" id="hud" hidden>
+  <span class="hud-faction"><i id="hud-dot"></i><b id="hud-faction"></b></span>
+  <span class="hud-coins"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a1.8 1.8 0 010 3.6H10"/></svg><b id="hud-coins"></b></span>
+</div>
+
+<script src="lang.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

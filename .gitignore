@@ -1,0 +1,20 @@
+# Only the sources of the project: no SA-MP binaries, no server.cfg (it has passwords), no backups
+/*
+!/.gitignore
+!/README.md
+!/README.ru.md
+!/.gitattributes
+!/.github/
+!/database.sql
+!/gamemodes/
+/gamemodes/*
+!/gamemodes/new.pwn
+!/gamemodes/myrp/
+!/screenshots/
+!/tools/
+!/website/
+!/scriptfiles/
+/scriptfiles/*
+!/scriptfiles/cef/
+/scriptfiles/cef/*
+!/scriptfiles/cef/myrp/

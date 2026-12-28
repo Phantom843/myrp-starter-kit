@@ -1,0 +1,31 @@
+name: Website
+on:
+  push:
+    paths: ["website/**", "database.sql", ".github/workflows/website.yml"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      # The schema uses MariaDB syntax, as in XAMPP. The host network makes the client address 127.0.0.1.
+      - name: Start MariaDB
+        run: |
+          docker run -d --name db --network host -e MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=1 mariadb:11.8 --port=33999
+          timeout 60 sh -c 'until docker exec db mariadb --skip-ssl -h127.0.0.1 -P33999 -uroot -e "SELECT 1"; do sleep 1; done'
+      - run: npm test
+        env:
+          TEST_DB_PORT: 33999

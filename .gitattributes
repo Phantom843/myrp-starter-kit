@@ -1,0 +1,4 @@
+* text=auto
+*.pwn text eol=crlf
+*.png binary
+*.jpg binary
